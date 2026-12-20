@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RupeeFlow — Student Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <h1>RupeeFlow</h1>
+        <p class="subtitle">Simple, smart money tracking for students</p>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-secondary" type="button" aria-label="Toggle dark and light theme">
+          🌙 Dark Mode
+        </button>
+        <button id="export-csv" class="btn btn-secondary" type="button">
+          ⬇ Export CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Summary Section -->
+    <section aria-labelledby="summary-heading" class="summary-section">
+      <h2 id="summary-heading" class="sr-only">Financial Summary</h2>
+      <div class="summary-grid">
+        <article class="card summary-card balance-card">
+          <h3>Current Balance</h3>
+          <p id="total-balance" class="amount">₹0.00</p>
+          <p id="converted-balance" class="sub-amount">≈ Loading USD rate...</p>
+        </article>
+        <article class="card summary-card income-card">
+          <h3>Total Income</h3>
+          <p id="total-income" class="amount income-text">+₹0.00</p>
+        </article>
+        <article class="card summary-card expense-card">
+          <h3>Total Expenses</h3>
+          <p id="total-expense" class="amount expense-text">-₹0.00</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <!-- Add Transaction Form -->
+      <section aria-labelledby="form-heading" class="card form-section">
+        <h2 id="form-heading">Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <input
+              type="text"
+              id="description"
+              name="description"
+              placeholder="e.g., Canteen Lunch, Freelance Gig"
+              required
+            />
+            <small class="error-msg" id="error-description" role="alert"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount (₹)</label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="e.g., 250"
+                min="0.01"
+                step="0.01"
+                required
+              />
+              <small class="error-msg" id="error-amount" role="alert"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" name="type" required>
+                <option value="expense">Expense (-)</option>
+                <option value="income">Income (+)</option>
+              </select>
+              <small class="error-msg" id="error-type" role="alert"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Books & Study">Books & Study</option>
+                <option value="Rent & Bills">Rent & Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Allowance">Allowance</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="error-msg" id="error-category" role="alert"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+              <small class="error-msg" id="error-date" role="alert"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Add Transaction
+          </button>
+        </form>
+      </section>
+
+      <!-- Category Breakdown Chart (Pure CSS Bars) -->
+      <section aria-labelledby="chart-heading" class="card chart-section">
+        <h2 id="chart-heading">Spending by Category</h2>
+        <div id="category-chart" class="category-chart">
+          <p class="muted-text">Add expenses to see your category breakdown.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Transaction History -->
+    <section aria-labelledby="history-heading" class="card history-section">
+      <div class="history-header">
+        <h2 id="history-heading">Transaction History</h2>
+        <div class="filters">
+          <label for="filter-type" class="sr-only">Filter by type</label>
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="income">Income Only</option>
+            <option value="expense">Expenses Only</option>
+          </select>
+
+          <label for="search-input" class="sr-only">Search transactions</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search description or category..."
+          />
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p class="empty-icon" aria-hidden="true">💸</p>
+        <h3>No transactions yet</h3>
+        <p>Start by adding your first income or expense using the form above.</p>
+      </div>
+
+      <ul id="transaction-list" class="transaction-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Built with HTML5, CSS3 & Vanilla ES6+ JavaScript. Data is saved locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
